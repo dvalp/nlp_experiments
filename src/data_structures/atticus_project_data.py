@@ -1,23 +1,23 @@
 from typing import NamedTuple
 
 
-class AtticusFullContracts(NamedTuple):
+class AtticusFullContract(NamedTuple):
     filename: str
     filename_stem: str
     text: str
 
 
 class AtticusIndividualClause(NamedTuple):
-    file_path: str = None
-    clause_text: str = None
-    document_name: str = None
-    parties: str = None
-    agreement_date: str = None
-    effective_date: str = None
-    expiration_date: str = None
-    renewal_term: str = None
-    termination_term: str = None
-    governing_law: str = None
+    file_path: str | None = None
+    clause_text: str | None = None
+    document_name: str | None = None
+    parties: str | None = None
+    agreement_date: str | None = None
+    effective_date: str | None = None
+    expiration_date: str | None = None
+    renewal_term: str | None = None
+    termination_term: str | None = None
+    governing_law: str | None = None
     better_terms: bool = False
     non_compete: bool = False
     exclusivity: bool = False
@@ -50,7 +50,7 @@ class AtticusIndividualClause(NamedTuple):
     insurance: bool = False
     outside_claims: bool = False
     third_party: bool = False
-    id: int = None
+    id: int | None = None
 
     def __eq__(self, other: NamedTuple) -> bool:
         ignore_fields = {"id"}

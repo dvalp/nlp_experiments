@@ -9,23 +9,23 @@ required (if reading from a stream for example).
 import zoneinfo
 from abc import ABC, abstractmethod
 from datetime import datetime
-from pathlib import Path
 lazy from collections.abc import Generator
-lazy from typing import NamedTuple, Self
+lazy from pathlib import Path
+lazy from typing import Any, NamedTuple, Self
 
 
-class DatasetReader(ABC):
+class DatasetReader[T: NamedTuple](ABC):
     """Abstract Base Class for reading document sets into an internal data model."""
 
-    def __init__(self, document_location: str, document_extension: str, date_format: str | None = None) -> None:
+    def __init__(self, document_location: Path, document_extension: str, date_format: str | None = None) -> None:
         """Initialize the DatasetReader with the location of the documents to be read."""
-        self.document_location: str = document_location
+        self.document_location: Path = document_location
         self.document_extension: str = document_extension
         self.date_format: str | None = date_format
         self.data_points = self.data_iterator()
 
     @abstractmethod
-    def convert_document(self, fp: Path) -> NamedTuple:
+    def convert_document(self, fp: Path) -> T:
         """Convert the raw data into internal data representations.
 
         To be defined in the child class for a particular kind of data.
@@ -34,11 +34,11 @@ class DatasetReader(ABC):
         :return: A NamedTuple for the data
         """
 
-    def data_iterator(self) -> Generator[NamedTuple]:
+    def data_iterator(self) -> Generator[T]:
         """Iterate through the data files in the document location and yield."""
-        data_files = Path(self.document_location).rglob(f"*.{self.document_extension}")
+        data_files = self.document_location.rglob(f"*.{self.document_extension}")
         for fpath in data_files:
-            yield from self.convert_document(fpath)
+            yield self.convert_document(fpath)
 
     def partial_strptime(self, date_value: str) -> datetime:
         """Take one item to convert to datetime types.
@@ -60,7 +60,7 @@ class DatasetReader(ABC):
         """
         return self
 
-    def __next__(self) -> Generator[NamedTuple]:
+    def __next__(self) -> Generator[T]:
         """Iterate through the individual data points loaded from the document set.
 
         Allows the class to iterate through the individual data points loaded
