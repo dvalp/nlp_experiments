@@ -1,3 +1,5 @@
+"""Tokenizer for Atticus contracts."""
+
 import pickle
 from pathlib import Path
 
@@ -14,7 +16,7 @@ def train_sentence_tokenizer(*, reload_params: bool = True, save_params: bool = 
     doc_reader = read_pdfs()
 
     if reload_params and TOKENIZER_FILE.exists():
-        return pickle.load(TOKENIZER_FILE.open(mode="rb"))  # noqa: S301
+        return pickle.load(TOKENIZER_FILE.open(mode="rb"))
 
     punkt_trainer = PunktTrainer()
     for doc in doc_reader:
@@ -25,5 +27,3 @@ def train_sentence_tokenizer(*, reload_params: bool = True, save_params: bool = 
         pickle.dump(tokenizer_params, TOKENIZER_FILE.open(mode="wb"))
 
     return tokenizer_params
-
-

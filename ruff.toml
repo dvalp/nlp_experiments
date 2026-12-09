@@ -52,7 +52,6 @@ select = [
     "ERA",
     "EXE",
     "F",
-    "FA",
     "FBT",
     "FIX",
     "FURB",
@@ -73,12 +72,12 @@ select = [
     "PLE",
     "PLR",
     "PLW",
+    "PT",
     "PTH",
     "PYI",
-    "PT",
     "Q",
-    "RSE",
     "RET",
+    "RSE",
     "RUF",
     "S",
     "SIM",
@@ -93,7 +92,16 @@ select = [
     "W",
     "YTT",
 ]
-ignore = []
+ignore = [
+    "COM812",
+    "ISC001",
+    "PD010",
+    "S301",
+    "S4",
+    "W505",
+    "D203",
+    "D212",
+]
 
 # Allow fix for all enabled rules (when `--fix`) is provided.
 fixable = ["ALL"]

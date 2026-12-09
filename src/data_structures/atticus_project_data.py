@@ -1,13 +1,19 @@
+"""Data structures for the Atticus project."""
+
 from typing import NamedTuple
 
 
 class AtticusFullContract(NamedTuple):
+    """Data structure for a full contract in the Atticus dataset."""
+
     filename: str
     filename_stem: str
     text: str
 
 
 class AtticusIndividualClause(NamedTuple):
+    """Data structure for an individual clause in the Atticus dataset."""
+
     file_path: str | None = None
     clause_text: str | None = None
     document_name: str | None = None
@@ -52,13 +58,21 @@ class AtticusIndividualClause(NamedTuple):
     third_party: bool = False
     id: int | None = None
 
-    def __eq__(self, other: NamedTuple) -> bool:
+    def __eq__(self, other: object, /) -> bool:
+        """Check equality between two AtticusIndividualClause instances, ignoring the 'id' field."""
         ignore_fields = {"id"}
-        return all((value == other.__dict__[key]) for key, value in self.__dict__.items()
-                   if key not in ignore_fields)
+        return isinstance(other, AtticusIndividualClause) and all(
+            (value == other.__dict__[key]) for key, value in self.__dict__.items() if key not in ignore_fields
+        )
 
-    def __ne__(self, other: NamedTuple) -> bool:
+    def __ne__(self, other: object, /) -> bool:
+        """Check inequality between two AtticusIndividualClause instances."""
         return not self.__eq__(other)
+
+    def __hash__(self) -> int:
+        """Generate a hash for the AtticusIndividualClause instance, ignoring the 'id' field."""
+        ignore_fields = {"id"}
+        return hash(tuple((key, value) for key, value in self.__dict__.items() if key not in ignore_fields))
 
 
 label_mappings = {
@@ -106,4 +120,4 @@ label_mappings = {
 
 
 class AtticusMasterClause(NamedTuple):
-    pass
+    """Data structure for a master clause in the Atticus dataset."""
