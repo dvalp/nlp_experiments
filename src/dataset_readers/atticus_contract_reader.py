@@ -145,6 +145,10 @@ class AtticusIndividualClauseReader(DatasetReader):
         with ZipFile(file_path, mode="r") as z:
             z.extractall(path=self.document_location)
 
+    def __repr__(self) -> str:
+        """Return a string representation of the AtticusIndividualClauseReader."""
+        return f"AtticusIndividualClauseReader(document_location={self.document_location=}, document_extension={self.document_extension=})"
+
 
 def convert_bool(value: str) -> bool:
     """Convert a string value to a boolean."""

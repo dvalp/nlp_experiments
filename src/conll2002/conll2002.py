@@ -1,4 +1,5 @@
-"""Functions to parse the CoNLL-2002 dataset for named entity recognition (NER).
+"""
+Functions to parse the CoNLL-2002 dataset for named entity recognition (NER).
 
 It reads the dataset from a gzipped file, processes the
 tokens, and prepares sentences along with their corresponding named entities.
@@ -42,7 +43,7 @@ def parse_conll2002(max_items: int = 10) -> Generator[Token]:
                 break
 
 
-def prep_sentences(max_items: int = 10) -> Generator[dict[str, str | list[Any]], Any]:
+def prep_sentences(max_items: int = 10) -> Generator[dict[str, str | list[Any]]]:
     """Prepare sentences and their named entities from the CoNLL-2002 dataset."""
     sentence = []
     entities = []

@@ -1,4 +1,5 @@
-"""Abstract Base Class for reading document sets into an internal data model.
+"""
+Abstract Base Class for reading document sets into an internal data model.
 
 Designed to be used as an iterator so that individual records can be collected
 and potentially batched together for processing.
@@ -11,7 +12,7 @@ from abc import ABC, abstractmethod
 from datetime import datetime
 lazy from collections.abc import Generator
 lazy from pathlib import Path
-lazy from typing import Any, NamedTuple, Self
+lazy from typing import NamedTuple, Self
 
 
 class DatasetReader[T: NamedTuple](ABC):
@@ -26,7 +27,8 @@ class DatasetReader[T: NamedTuple](ABC):
 
     @abstractmethod
     def convert_document(self, fp: Path) -> T:
-        """Convert the raw data into internal data representations.
+        """
+        Convert the raw data into internal data representations.
 
         To be defined in the child class for a particular kind of data.
 
@@ -41,7 +43,8 @@ class DatasetReader[T: NamedTuple](ABC):
             yield self.convert_document(fpath)
 
     def partial_strptime(self, date_value: str) -> datetime:
-        """Take one item to convert to datetime types.
+        """
+        Take one item to convert to datetime types.
 
         Here it is given default values for formatting the date.
 
@@ -54,14 +57,16 @@ class DatasetReader[T: NamedTuple](ABC):
         return datetime.strptime(date_value, self.date_format).replace(tzinfo=zoneinfo.ZoneInfo("Europe/Amsterdam"))
 
     def __iter__(self) -> Self:
-        """Because of the __next__() implementation, the class is already iterable.
+        """
+        Because of the __next__() implementation, the class is already iterable.
 
         :return: A class that iterates through data points
         """
         return self
 
     def __next__(self) -> Generator[T]:
-        """Iterate through the individual data points loaded from the document set.
+        """
+        Iterate through the individual data points loaded from the document set.
 
         Allows the class to iterate through the individual data points loaded
         from the document set using a stored state for the class instance.
