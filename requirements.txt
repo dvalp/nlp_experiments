@@ -27,11 +27,11 @@ pdfplumber
 pylint
 pytesseract
 pytest
+rapidfuzz
 requests
 ruff
 scikit-learn
 spacy
-thefuzz
 tokenizers
 tqdm
 transformers
